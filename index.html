@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UDA – Profili di Funzionamento</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+    margin:0;
+    padding:20px;
+    color:#333;
+    line-height:1.6;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    background:white;
+    padding:40px;
+    border-radius:18px;
+    box-shadow:0 4px 18px rgba(0,0,0,0.12);
+}
+
+h1{
+    color:#2c3e50;
+    margin-bottom:10px;
+}
+
+h2{
+    color:#2c3e50;
+    margin-top:50px;
+}
+
+.section{
+    margin-top:40px;
+}
+
+.question{
+    background:#f9fafc;
+    border-left:5px solid #2c3e50;
+    padding:22px;
+    border-radius:14px;
+    margin-bottom:30px;
+}
+
+.question h3{
+    margin-top:0;
+    margin-bottom:18px;
+    color:#2c3e50;
+}
+
+.option{
+    display:block;
+    margin:12px 0;
+    padding:14px;
+    border-radius:10px;
+    background:white;
+    border:1px solid #d8dee9;
+    cursor:pointer;
+    line-height:1.5;
+    transition:0.2s;
+}
+
+.option:hover{
+    background:#eef5ff;
+}
+
+.option input{
+    vertical-align:top;
+    margin-top:4px;
+    margin-right:10px;
+}
+
+.student-data{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:20px;
+    margin-top:30px;
+    margin-bottom:40px;
+}
+
+.student-data div{
+    display:flex;
+    flex-direction:column;
+}
+
+.student-data label{
+    margin-bottom:8px;
+    font-weight:bold;
+}
+
+.student-data input{
+    padding:12px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:15px;
+}
+
+button{
+    margin-top:40px;
+    background:#2c3e50;
+    color:white;
+    border:none;
+    padding:16px 28px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+    transition:0.2s;
+}
+
+button:hover{
+    background:#1f2d3a;
+}
+
+.result{
+    display:none;
+    margin-top:50px;
+    background:#eef5ff;
+    padding:30px;
+    border-radius:16px;
+}
+
+.profile-title{
+    font-size:30px;
+    margin-bottom:20px;
+    color:#2c3e50;
+}
+
+.highlight{
+    font-weight:bold;
+    color:#2c3e50;
+}
+
+hr{
+    margin:25px 0;
+}
+
+@media(max-width:800px){
+
+.student-data{
+    grid-template-columns:1fr;
+}
+
+.container{
+    padding:20px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🧭 UDA – Autovalutazione e Profili di Funzionamento</h1>
+
+<p>
+Questo questionario ti aiuterà a riflettere sul tuo modo di partecipare,
+collaborare e lavorare durante il percorso.
+</p>
+
+<p>
+Non esistono risposte giuste o sbagliate:
+il profilo finale rappresenta una possibile lettura del tuo funzionamento nel gruppo.
+</p>
+
+<form id="quizForm">
+
+<div class="student-data">
+
+<div>
+<label>Nome e cognome</label>
+<input type="text" id="studentName">
+</div>
+
+<div>
+<label>Classe</label>
+<input type="text" id="studentClass">
+</div>
+
+<div>
+<label>Data</label>
+<input type="date" id="studentDate">
+</div>
+
+</div>
+
+<!-- FASE 1 -->
+
+<h2>🌱 FASE 1</h2>
+
+<div class="question">
+<h3>Partecipazione</h3>
+
+<label class="option"><input type="radio" name="q1" value="1">Ho partecipato poco</label>
+<label class="option"><input type="radio" name="q1" value="2">Ho partecipato abbastanza</label>
+<label class="option"><input type="radio" name="q1" value="3">Ho partecipato in modo attivo</label>
+<label class="option"><input type="radio" name="q1" value="4">Ho partecipato attivamente aiutando anche gli altri</label>
+
+</div>
+
+<div class="question">
+<h3>Collegare teoria ed esperienza</h3>
+
+<label class="option"><input type="radio" name="q2" value="1">Ho fatto fatica e non ho chiesto aiuto</label>
+<label class="option"><input type="radio" name="q2" value="2">Ci sono riuscito/a con aiuto</label>
+<label class="option"><input type="radio" name="q2" value="3">Ci sono riuscito/a in autonomia</label>
+<label class="option"><input type="radio" name="q2" value="4">Ci sono riuscito/a aiutando anche gli altri a farlo</label>
+
+</div>
+
+<div class="question">
+<h3>Rielaborazione e narrazione</h3>
+
+<label class="option"><input type="radio" name="q3" value="1">Ho delegato il lavoro all’interno del gruppo</label>
+<label class="option"><input type="radio" name="q3" value="2">Ho rielaborato i miei contenuti con qualche aiuto</label>
+<label class="option"><input type="radio" name="q3" value="3">Ho rielaborato in modo personale</label>
+<label class="option"><input type="radio" name="q3" value="4">Ho costruito una narrazione personale e ho aiutato altri</label>
+
+</div>
+
+<div class="question">
+<h3>Lavoro nel gruppo</h3>
+
+<label class="option"><input type="radio" name="q4" value="1">Ho partecipato poco</label>
+<label class="option"><input type="radio" name="q4" value="2">Ho collaborato se guidato e sollecitato</label>
+<label class="option"><input type="radio" name="q4" value="3">Ho collaborato attivamente</label>
+<label class="option"><input type="radio" name="q4" value="4">Ho saputo sostenere il gruppo e i compagni</label>
+
+</div>
+
+<div class="question">
+<h3>Chiarezza espositiva</h3>
+
+<label class="option"><input type="radio" name="q5" value="1">Mi sono espresso poco e con difficoltà</label>
+<label class="option"><input type="radio" name="q5" value="2">Mi sono espresso meglio con aiuto</label>
+<label class="option"><input type="radio" name="q5" value="3">Mi sono espresso in modo chiaro</label>
+<label class="option"><input type="radio" name="q5" value="4">Mi sono espresso chiaramente e ho aiutato altri</label>
+
+</div>
+
+<div class="question">
+<h3>Supporto del gruppo</h3>
+
+<label class="option"><input type="radio" name="q6" value="1">Ho avuto spesso bisogno dell’aiuto dei compagni</label>
+<label class="option"><input type="radio" name="q6" value="2">L’aiuto dei compagni mi ha fatto migliorare</label>
+<label class="option"><input type="radio" name="q6" value="3">Ho lavorato in modo abbastanza autonomo</label>
+<label class="option"><input type="radio" name="q6" value="4">Ho aiutato altri a capire e lavorare meglio</label>
+
+</div>
+
+<!-- FASE 2 -->
+
+<h2>🔍 FASE 2</h2>
+
+<div class="question">
+<h3>Partecipazione</h3>
+
+<label class="option"><input type="radio" name="q7" value="1">Ho partecipato poco</label>
+<label class="option"><input type="radio" name="q7" value="2">Ho partecipato se guidato e sollecitato</label>
+<label class="option"><input type="radio" name="q7" value="3">Ho partecipato attivamente</label>
+<label class="option"><input type="radio" name="q7" value="4">Ho partecipato attivamente e in modo adeguato</label>
+
+</div>
+
+<div class="question">
+<h3>Analisi di comportamenti e regole</h3>
+
+<label class="option"><input type="radio" name="q8" value="1">Ho fatto fatica</label>
+<label class="option"><input type="radio" name="q8" value="2">Ho analizzato con aiuto</label>
+<label class="option"><input type="radio" name="q8" value="3">Ho analizzato in modo chiaro</label>
+<label class="option"><input type="radio" name="q8" value="4">Ho analizzato criticamente con riflessioni personali</label>
+
+</div>
+
+<div class="question">
+<h3>Consapevolezza delle conseguenze</h3>
+
+<label class="option"><input type="radio" name="q9" value="1">Faccio fatica a riconoscerle</label>
+<label class="option"><input type="radio" name="q9" value="2">Le riconosco con aiuto</label>
+<label class="option"><input type="radio" name="q9" value="3">Le riconosco in autonomia</label>
+<label class="option"><input type="radio" name="q9" value="4">Le comprendo e rifletto anche sugli effetti sugli altri</label>
+
+</div>
+
+<div class="question">
+<h3>Proposta di soluzioni condivise</h3>
+
+<label class="option"><input type="radio" name="q10" value="1">Ho fatto fatica a proporre idee</label>
+<label class="option"><input type="radio" name="q10" value="2">Ho proposto con aiuto</label>
+<label class="option"><input type="radio" name="q10" value="3">Ho proposto soluzioni realistiche</label>
+<label class="option"><input type="radio" name="q10" value="4">Ho proposto idee utili per migliorare il clima di classe</label>
+
+</div>
+
+<div class="question">
+<h3>Supporto del gruppo</h3>
+
+<label class="option"><input type="radio" name="q11" value="1">Ho avuto bisogno dell’aiuto</label>
+<label class="option"><input type="radio" name="q11" value="2">L’aiuto mi ha fatto migliorare</label>
+<label class="option"><input type="radio" name="q11" value="3">Ho lavorato abbastanza autonomamente</label>
+<label class="option"><input type="radio" name="q11" value="4">Ho aiutato altri a partecipare meglio</label>
+
+</div>
+
+<button type="button" onclick="calculateProfile()">
+Scopri il tuo profilo
+</button>
+
+</form>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<script>
+
+function calculateProfile(){
+
+let studentName = document.getElementById("studentName").value;
+let studentClass = document.getElementById("studentClass").value;
+let studentDate = document.getElementById("studentDate").value;
+
+if(studentName === "" || studentClass === "" || studentDate === ""){
+    alert("Compila tutti i dati iniziali.");
+    return;
+}
+
+let values = {};
+
+for(let i=1;i<=11;i++){
+
+    let selected = document.querySelector('input[name="q'+i+'"]:checked');
+
+    if(!selected){
+        alert("Rispondi a tutte le domande.");
+        return;
+    }
+
+    values["q"+i] = parseInt(selected.value);
+}
+
+let profiles = {
+
+osservatore: values.q1 + values.q4,
+
+pragmatico: values.q3 + values.q10,
+
+esploratore: values.q2 + values.q8,
+
+costruttore: values.q3 + values.q5,
+
+facilitatore: values.q4 + values.q6 + values.q11,
+
+diplomatico: values.q9 + values.q11,
+
+rilevatore: values.q8 + values.q9,
+
+motivatore: values.q1 + values.q7 + values.q10,
+
+generatore: values.q8 + values.q10,
+
+leader: values.q1 + values.q4 + values.q7
+
+};
+
+let sortedProfiles = Object.entries(profiles)
+.sort((a,b)=>b[1]-a[1]);
+
+let mainProfile = sortedProfiles[0][0];
+let secondaryProfile = sortedProfiles[1][0];
+
+const profileData = {
+
+osservatore:{
+title:"🌱 OSSERVATORE",
+characters:"Renzo Tramaglino / Lucia Mondella",
+challenge:"Prendere parola e partecipare maggiormente"
+},
+
+pragmatico:{
+title:"🌿 PRAGMATICO",
+characters:"Fabrizio / Mirandolina",
+challenge:"Approfondire e collegare maggiormente"
+},
+
+esploratore:{
+title:"🔍 ESPLORATORE",
+characters:"John Locke / Mary Wortley Montagu",
+challenge:"Dare struttura alle intuizioni"
+},
+
+costruttore:{
+title:"🧱 COSTRUTTORE",
+characters:"Robinson Crusoe / Maria Gaetana Agnesi",
+challenge:"Aprirsi maggiormente al confronto"
+},
+
+facilitatore:{
+title:"🤝 FACILITATORE",
+characters:"Rousseau / Madame de Staël",
+challenge:"Esporre di più il proprio punto di vista"
+},
+
+diplomatico:{
+title:"⚖️ DIPLOMATICO",
+characters:"Montesquieu / Maria Teresa d'Austria",
+challenge:"Prendere posizione nei conflitti"
+},
+
+rilevatore:{
+title:"🧠 RILEVATORE",
+characters:"Jonathan Swift / Jane Austen",
+challenge:"Trasformare l’analisi in azione"
+},
+
+motivatore:{
+title:"🚀 MOTIVATORE",
+characters:"Vittorio Alfieri / Mary Wollstonecraft",
+challenge:"Dare continuità e ascoltare gli altri"
+},
+
+generatore:{
+title:"🌟 GENERATORE DI CAMBIAMENTO",
+characters:"Cesare Beccaria / Olympe de Gouges",
+challenge:"Costruire cambiamento condiviso"
+},
+
+leader:{
+title:"👑 LEADER ASSOLUTO",
+characters:"Napoleone Bonaparte / Elisabetta I",
+challenge:"Trasformare il controllo in leadership collaborativa"
+}
+
+};
+
+let main = profileData[mainProfile];
+let second = profileData[secondaryProfile];
+
+document.getElementById("result").style.display="block";
+
+document.getElementById("result").innerHTML = `
+
+<h2>📊 Risultato del questionario</h2>
+
+<p><strong>Studente:</strong> ${studentName}</p>
+<p><strong>Classe:</strong> ${studentClass}</p>
+<p><strong>Data:</strong> ${studentDate}</p>
+
+<hr>
+
+<div class="profile-title">${main.title}</div>
+
+<p><span class="highlight">Personaggi guida:</span><br>
+${main.characters}</p>
+
+<p><span class="highlight">Sfida evolutiva:</span><br>
+${main.challenge}</p>
+
+<hr>
+
+<h3>✨ Profilo secondario</h3>
+
+<p><strong>${second.title}</strong></p>
+
+<p>${second.characters}</p>
+
+<hr>
+
+<p>
+Questo profilo rappresenta una possibile lettura del tuo modo di partecipare,
+collaborare e lavorare nel gruppo.
+</p>
+
+`;
+
+window.scrollTo({
+top: document.body.scrollHeight,
+behavior: 'smooth'
+});
+
+}
+
+</script>
+
+</body>
+</html>
